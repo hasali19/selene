@@ -22,6 +22,7 @@ dnf5 install -y \
     adw-gtk3-theme \
     btop \
     cascadia-code-nf-fonts \
+    direnv \
     dmidecode \
     du-dust \
     edk2-ovmf \

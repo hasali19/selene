@@ -14,8 +14,12 @@ cp -avf "/ctx/system_files"/. /
 
 dnf5 -y copr enable ublue-os/packages
 dnf5 -y copr enable hasali19/selene
+dnf5 -y copr enable duxlabs/dms
+dnf5 -y copr enable duxlabs/dux-repo
 
 echo "priority=1" | sudo tee -a /etc/yum.repos.d/_copr:copr.fedorainfracloud.org:hasali19:selene.repo
+echo "priority=2" | sudo tee -a /etc/yum.repos.d/_copr:copr.fedorainfracloud.org:duxlabs:dms.repo
+echo "priority=2" | sudo tee -a /etc/yum.repos.d/_copr:copr.fedorainfracloud.org:duxlabs:dux-repo.repo
 
 # this installs a package from fedora repos
 dnf5 install -y \
@@ -24,12 +28,21 @@ dnf5 install -y \
     cascadia-code-nf-fonts \
     direnv \
     dmidecode \
+    dms \
     du-dust \
+    dux-calendar \
+    dux-edit \
+    dux-files \
+    dux-gop \
+    dux-greeter \
+    dux-icons \
+    dux-search \
     edk2-ovmf \
     fd-find \
     fish \
     fprintd \
     fprintd-pam \
+    ghostty \
     gnome-boxes \
     greetd \
     helix \
@@ -37,10 +50,7 @@ dnf5 install -y \
     kf6-kitemmodels \
     libatomic \
     liquidctl \
-    luciole \
-    nautilus \
     niri \
-    noctalia \
     openconnect \
     ripgrep \
     swtpm-tools \
